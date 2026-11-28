@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brag Document | Histórico de Realizações</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>Brag Document</h1>
+      <p>Registro estruturado de entregas, impactos e evolução profissional.</p>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Formulário de Cadastro / Edição -->
+    <section class="card form-section">
+      <h2 id="form-title">Nova Realização</h2>
+      <form id="brag-form">
+        <input type="hidden" id="achievement-id">
+
+        <div class="form-group">
+          <label for="title">O que você realizou?</label>
+          <input type="text" id="title" placeholder="Ex: Otimização de queries no Data Mart" required maxlength="150">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="category">Categoria</label>
+            <select id="category">
+              <option value="Laboral">Laboral</option>
+              <option value="Coletivo">Coletivo</option>
+              <option value="Pessoal">Pessoal</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="achieved_at">Data</label>
+            <input type="date" id="achieved_at" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Contexto, Ação e Resultado (Métricas)</label>
+          <textarea id="description" rows="4" placeholder="Descreva o problema, o que você fez e o impacto gerado (ex: redução de 40% no tempo de processamento)..." required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn">Salvar Registro</button>
+          <button type="button" class="btn btn-secondary hidden" id="cancel-btn">Cancelar Edição</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Linha do Tempo / Lista de Realizações -->
+    <section class="timeline-section">
+      <div class="timeline-header">
+        <h2>Histórico de Conquistas</h2>
+        <span id="counter" class="badge">0 registros</span>
+      </div>
+      <div id="achievements-list" class="achievements-list">
+        <!-- Cards injetados via JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
